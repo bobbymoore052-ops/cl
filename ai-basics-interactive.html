@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearPath AI - Interactive Course</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .lesson {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .lesson.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lesson h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .lesson p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .key-point {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .analogy {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .analogy::before {
+            content: "💡 ";
+            font-size: 1.2em;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+
+        .nav-button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .prev-button {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .prev-button:hover:not(:disabled) {
+            background: #d0d0d0;
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .next-button:hover:not(:disabled) {
+            transform: scale(1.05);
+        }
+
+        .completion-badge {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .completion-badge .trophy {
+            font-size: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 ClearPath AI</h1>
+            <p>The clearest path to understanding Artificial Intelligence</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="content">
+            <div class="lesson active" data-lesson="1">
+                <h2>Lesson 1: What is AI, Really?</h2>
+                <p>Forget the sci-fi movies. AI isn't about robots taking over the world. It's actually much simpler (and cooler).</p>
+                <div class="analogy">
+                    <strong>Think of AI like this:</strong> Remember when you learned to ride a bike? At first, you fell. But after practice, your brain figured out the patterns—how to balance, when to pedal, when to brake. AI learns the same way, but with data instead of bike rides.
+                </div>
+                <p><strong>In plain English:</strong> AI is software that learns from examples to make predictions or decisions, without being explicitly programmed for every scenario.</p>
+                <div class="key-point">
+                    <strong>Key Point:</strong> AI doesn't "think" like humans. It finds patterns in data. Lots and lots of data.
+                </div>
+            </div>
+
+            <div class="lesson" data-lesson="2">
+                <h2>Lesson 2: How AI Actually Learns</h2>
+                <p>AI learns through a process called "machine learning." Here's the secret: it's all about showing the AI tons of examples.</p>
+                <div class="analogy">
+                    <strong>The Photo Album Analogy:</strong> Imagine showing a child 1,000 photos of cats and saying "cat" each time. Then 1,000 photos of dogs and saying "dog." Eventually, the child can identify new cats and dogs they've never seen. That's exactly how AI learns.
+                </div>
+                <p><strong>The Three-Step Process:</strong></p>
+                <div class="key-point">
+                    1. <strong>Feed it data:</strong> Show the AI thousands of examples<br>
+                    2. <strong>Let it find patterns:</strong> The AI looks for what makes each example unique<br>
+                    3. <strong>Test it:</strong> Give it new examples it's never seen before
+                </div>
+            </div>
+
+            <div class="lesson" data-lesson="3">
+                <h2>Lesson 3: Where AI is Used (Spoiler: Everywhere)</h2>
+                <p>You probably use AI dozens of times a day without realizing it. Here's where it's hiding:</p>
+                <div class="key-point">
+                    <strong>📱 Your Phone:</strong> Face unlock, autocorrect, Siri/Google Assistant<br>
+                    <strong>🎬 Netflix/Spotify:</strong> "Because you watched..." recommendations<br>
+                    <strong>🚗 Your Car:</strong> Navigation, parking assistance, cruise control<br>
+                    <strong>📧 Email:</strong> Spam filtering, smart replies<br>
+                    <strong>🏥 Healthcare:</strong> Reading X-rays, predicting diseases<br>
+                    <strong>💰 Banking:</strong> Fraud detection, loan approvals
+                </div>
+            </div>
+
+            <div class="lesson" data-lesson="4">
+                <h2>Congratulations!</h2>
+                <div class="completion-badge">
+                    <div class="trophy">🏆</div>
+                    <h2>You've Completed the Demo!</h2>
+                    <p style="font-size: 1.2em; margin: 20px 0;">You now understand AI basics better than most people!</p>
+                </div>
+                <div class="key-point">
+                    <strong>What you learned:</strong><br>
+                    ✅ What AI really is (and isn't)<br>
+                    ✅ How machine learning works<br>
+                    ✅ Where AI is used in daily life
+                </div>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; margin: 30px 0; text-align: center;">
+                    <h3 style="margin-bottom: 15px;">🚀 Want the Full Course?</h3>
+                    <p style="font-size: 1.1em;">The complete ClearPath AI course includes 5 comprehensive lessons with interactive demos and quizzes.</p>
+                    <p style="margin-top: 15px;">Contact us to bring this training to your entire team!</p>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button prev-button" onclick="previousLesson()" id="prevBtn" disabled>
+                    ← Previous
+                </button>
+                <button class="nav-button next-button" onclick="nextLesson()" id="nextBtn">
+                    Next →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLesson = 1;
+        const totalLessons = 4;
+
+        function updateProgress() {
+            const progress = ((currentLesson - 1) / (totalLessons - 1)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = currentLesson === 1;
+            document.getElementById('nextBtn').disabled = currentLesson === totalLessons;
+            
+            if (currentLesson === totalLessons) {
+                document.getElementById('nextBtn').textContent = '🎉 Finish';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next →';
+            }
+        }
+
+        function showLesson(lessonNum) {
+            document.querySelectorAll('.lesson').forEach(lesson => {
+                lesson.classList.remove('active');
+            });
+            document.querySelector(`[data-lesson="${lessonNum}"]`).classList.add('active');
+            currentLesson = lessonNum;
+            updateProgress();
+            updateNavigation();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function nextLesson() {
+            if (currentLesson < totalLessons) {
+                showLesson(currentLesson + 1);
+            }
+        }
+
+        function previousLesson() {
+            if (currentLesson > 1) {
+                showLesson(currentLesson - 1);
+            }
+        }
+
+        updateProgress();
+        updateNavigation();
+    </script>
+</body>
+</html>
